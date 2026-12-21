@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Straight-C-Geode — Geometry Dash Mod</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Top ambient glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-sky-500/15 via-indigo-500/5 to-transparent blur-2xl"></div>
+
+  <div class="relative mx-auto flex min-h-screen max-w-4xl flex-col justify-between px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/80 bg-slate-900/70 px-5 py-3.5 backdrop-blur">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 ring-1 ring-inset ring-sky-400/30">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <path d="M8 12h8" />
+          </svg>
+        </span>
+        <span class="text-sm font-semibold tracking-tight text-slate-200">ERK191</span>
+      </div>
+
+      <a
+        href="https://github.com/ERK191/Straight-C-Geode"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400/60"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>GitHub Repository</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="my-10 space-y-8">
+      <!-- Hero Section -->
+      <section class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-black/40 sm:p-10">
+        <!-- Compatibility Badges -->
+        <div class="mb-6 flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Geometry Dash 2.2091
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+            Geode SDK v6.0.0
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">
+            Win64
+          </span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Straight-C-Geode
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          A visual-only <em>Geometry Dash</em> mod built with the Geode SDK that locks the player icon&apos;s rotation to <span class="font-semibold text-white">0 degrees</span> without affecting hitboxes, physics, or trails.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <a
+            href="https://github.com/ERK191/Straight-C-Geode/actions/runs/50839153525/artifacts/17454436703"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-sky-500 px-6 py-4 text-base font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-300 sm:w-auto"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download Straight-C-Geode</span>
+          </a>
+
+          <a
+            href="https://github.com/ERK191/Straight-C-Geode"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-800/70 px-5 py-4 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-500 sm:w-auto"
+          >
+            <span>ERK191/Straight-C-Geode</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-400">
+          Redirects to the GitHub Actions artifact for build <code class="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">#50839153525</code>.
+        </p>
+      </section>
+
+      <!-- Installation Instructions -->
+      <section class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white">Installation Instructions</h2>
+        <p class="mt-1.5 text-sm text-slate-400">
+          Extract the mod package and place it inside Geode&apos;s mods folder:
+        </p>
+
+        <ol class="mt-6 space-y-4">
+          <li class="flex items-start gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sm font-bold text-sky-400 ring-1 ring-inset ring-sky-400/30">
+              1
+            </span>
+            <div class="text-sm leading-relaxed text-slate-300">
+              Download the artifact from the button above and extract the <code class="rounded bg-slate-800 px-1.5 py-0.5 font-medium text-sky-300">.geode</code> file from the archive.
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sm font-bold text-sky-400 ring-1 ring-inset ring-sky-400/30">
+              2
+            </span>
+            <div class="text-sm leading-relaxed text-slate-300">
+              Open your <strong>Geometry Dash</strong> folder and go to <code class="rounded bg-slate-800 px-1.5 py-0.5 font-medium text-sky-300">geode/mods</code>.
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3.5 rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sm font-bold text-sky-400 ring-1 ring-inset ring-sky-400/30">
+              3
+            </span>
+            <div class="text-sm leading-relaxed text-slate-300">
+              Move the extracted <code class="rounded bg-slate-800 px-1.5 py-0.5 font-medium text-sky-300">.geode</code> file into <code class="rounded bg-slate-800 px-1.5 py-0.5 font-medium text-sky-300">geode/mods</code>, then launch Geometry Dash 2.2091 with Geode v6.0.0.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Public Release Note -->
+      <aside class="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 text-sm text-amber-200">
+        <span class="font-semibold text-amber-100">Note:</span> This mod will be requested for public.
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-col items-center justify-between gap-2 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+      <span>Straight-C-Geode &bull; 0° visual rotation lock for Geometry Dash</span>
+      <a
+        href="https://github.com/ERK191/Straight-C-Geode"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-slate-400 transition hover:text-sky-400"
+      >
+        github.com/ERK191/Straight-C-Geode
+      </a>
+    </footer>
+  </div>
+</body>
+</html>
